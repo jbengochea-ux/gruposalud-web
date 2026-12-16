@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#FFFFFF; font-family:'Figtree',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  * { box-sizing:border-box; }
+  a { color:#0B5A9C; text-decoration:none; }
+  a:hover { color:#1E9BD7; }
+  html { scroll-behavior:smooth; }
+  input, select, textarea { font-family:'Figtree',system-ui,sans-serif; }
+  @keyframes gsRise { from { opacity:0; transform:translateY(28px) } to { opacity:1; transform:translateY(0) } }
+  @keyframes gsFloat { 0%,100% { transform:translateY(0) rotate(-4deg) } 50% { transform:translateY(-16px) rotate(-2deg) } }
+  @keyframes gsFloatB { 0%,100% { transform:translateY(0) } 50% { transform:translateY(12px) } }
+  @keyframes gsDrift { 0%,100% { transform:translate3d(0,0,0) scale(1) } 50% { transform:translate3d(-60px,40px,0) scale(1.12) } }
+  @keyframes gsShine { 0% { transform:translateX(-120%) skewX(-18deg) } 60%,100% { transform:translateX(320%) skewX(-18deg) } }
+  @keyframes gsCardIn { from { opacity:0; transform:translateY(24px) scale(0.96) rotate(-6deg) } to { opacity:1; transform:translateY(0) scale(1) rotate(-4deg) } }
+  @keyframes gsMarquee { from { transform:translateX(0) } to { transform:translateX(-50%) } }
+  @keyframes gsPulse { 0%,100% { box-shadow:0 0 0 0 rgba(30,155,215,0.45) } 50% { box-shadow:0 0 0 10px rgba(30,155,215,0) } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+</style>
+</helmet>
+
+<div style="width:100%; background:#FFFFFF; color:#10233A; overflow-x:hidden">
+
+  <header style="position:sticky; top:0; z-index:50; padding:14px clamp(16px,3vw,32px); background:rgba(255,255,255,0.85); backdrop-filter:blur(14px)">
+    <div style="max-width:1240px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; background:#FFFFFF; border:1px solid #E4E9EF; border-radius:999px; padding:10px 10px 10px 24px; box-shadow:0 8px 30px rgba(16,35,58,0.06)">
+      <a href="#top" style="display:flex; align-items:center; flex:none"><img src="logo-grupo-salud.png" alt="Grupo Salud — 30 años" style="height:40px; width:auto; display:block"></a>
+      <nav style="flex:1 1 auto; min-width:0; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px clamp(14px,2vw,30px); font-size:15px; font-weight:500; color:#5B6B7C">
+        <a href="#beneficios" style="color:#5B6B7C" style-hover="color:#0B5A9C">Beneficios</a>
+        <a href="#acompana" style="color:#5B6B7C" style-hover="color:#0B5A9C">Nosotros</a>
+        <a href="#clientes" style="color:#5B6B7C" style-hover="color:#0B5A9C">Clientes</a>
+        <a href="#contacto" style="color:#5B6B7C" style-hover="color:#0B5A9C">Contacto</a>
+      </nav>
+      <div style="flex:none; display:flex; align-items:center; gap:8px">
+        <a href="https://www.gruposalud.com/gs/login.asp" target="_blank" rel="noopener" style="white-space:nowrap; font-family:'Manrope',sans-serif; font-size:14px; font-weight:700; color:#0B5A9C; border-radius:999px; padding:12px 18px" style-hover="background:#EEF4FA">HGESTIÓN</a>
+        <a href="#cotizar" style="white-space:nowrap; font-family:'Manrope',sans-serif; font-size:14px; font-weight:800; color:#FFFFFF; background:#0B5A9C; border-radius:999px; padding:13px 24px" style-hover="background:#093F6E; color:#FFFFFF">CONTACTATE</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" style="position:relative; padding:56px clamp(16px,3vw,32px) 40px">
+    <div style="position:relative; max-width:1240px; margin:0 auto; border-radius:40px; background:#EEF4FA; overflow:hidden; padding:clamp(40px,6vw,88px) clamp(24px,5vw,72px)">
+      <div style="position:absolute; top:-260px; right:-180px; width:680px; height:680px; border-radius:50%; background:radial-gradient(circle, rgba(30,155,215,0.30) 0%, rgba(30,155,215,0) 68%); animation:gsDrift 18s ease-in-out infinite; pointer-events:none"></div>
+      <div style="position:absolute; bottom:-300px; left:30%; width:620px; height:620px; border-radius:50%; background:radial-gradient(circle, rgba(233,163,32,0.18) 0%, rgba(233,163,32,0) 66%); animation:gsDrift 24s ease-in-out infinite reverse; pointer-events:none"></div>
+
+      <div style="position:relative; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:56px; align-items:center">
+        <div style="display:grid; gap:28px; min-width:0">
+          <p style="margin:0; justify-self:start; display:flex; align-items:center; gap:10px; background:#FFFFFF; border-radius:999px; padding:9px 18px 9px 12px; font-family:'Manrope',sans-serif; font-size:14px; font-weight:700; color:#0B5A9C; opacity:0; animation:gsRise 0.7s cubic-bezier(0.16,1,0.3,1) 0.05s both">
+            <span style="width:10px; height:10px; border-radius:50%; background:#1E9BD7; animation:gsPulse 2.4s ease-in-out infinite"></span>Salud corporativa · 30 años
+          </p>
+          <h1 style="margin:0; font-family:'Manrope',sans-serif; font-size:clamp(42px,5.2vw,76px); line-height:1.03; letter-spacing:-0.035em; font-weight:800; color:#10233A; text-wrap:balance">
+            <span style="display:block; opacity:0; animation:gsRise 0.85s cubic-bezier(0.16,1,0.3,1) 0.15s both">Cobertura médica corporativa</span>
+            <span style="display:block; color:#0B5A9C; opacity:0; animation:gsRise 0.85s cubic-bezier(0.16,1,0.3,1) 0.3s both">para grandes empresas.</span>
+          </h1>
+          <p style="margin:0; max-width:520px; font-size:21px; line-height:1.55; color:#425466; text-wrap:pretty; opacity:0; animation:gsRise 0.8s cubic-bezier(0.16,1,0.3,1) 0.45s both">Planes exclusivos Grupo Salud brindados por Swiss Medical</p>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; opacity:0; animation:gsRise 0.8s cubic-bezier(0.16,1,0.3,1) 0.6s both">
+            <a href="#cotizar" style="position:relative; overflow:hidden; font-family:'Manrope',sans-serif; font-size:16px; font-weight:800; color:#093F6E; background:#E9A320; border-radius:999px; padding:20px 38px; transition:transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s ease" style-hover="transform:translateY(-2px); box-shadow:0 14px 34px rgba(233,163,32,0.35); color:#093F6E">CONTACTANOS<span style="position:absolute; top:0; left:0; width:40%; height:100%; background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); animation:gsShine 4.5s ease-in-out 1.5s infinite; pointer-events:none"></span></a>
+          </div>
+        </div>
+
+        <div style="position:relative; min-height:400px; display:grid; place-items:center; opacity:0; animation:gsRise 1s cubic-bezier(0.16,1,0.3,1) 0.4s both">
+          <div style="position:relative; width:min(420px,92%); aspect-ratio:1.6; border-radius:28px; padding:30px; display:flex; flex-direction:column; justify-content:space-between; color:#FFFFFF; background:linear-gradient(135deg,#0B5A9C 0%,#093F6E 60%,#10233A 100%); box-shadow:0 40px 80px rgba(9,63,110,0.32); overflow:hidden; animation:gsFloat 7s ease-in-out infinite">
+            <div style="position:absolute; top:-80px; right:-60px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle, rgba(30,155,215,0.55) 0%, rgba(30,155,215,0) 70%)"></div>
+            <div style="position:absolute; top:0; left:0; width:35%; height:100%; background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.14) 50%, rgba(255,255,255,0) 100%); animation:gsShine 6s ease-in-out 2s infinite"></div>
+            <div style="position:relative; display:flex; justify-content:space-between; align-items:flex-start; gap:16px">
+              <img src="logo-grupo-salud.png" alt="" style="height:30px; width:auto; filter:brightness(0) invert(1)">
+              <span style="font-family:'Manrope',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.16em; color:#E9A320">CORPORATIVO</span>
+            </div>
+            <div style="position:relative; display:grid; gap:6px">
+              <span style="font-size:13px; letter-spacing:0.12em; color:#9BC3E2">PLAN</span>
+              <span style="font-family:'Manrope',sans-serif; font-size:26px; font-weight:800; letter-spacing:-0.01em">Swiss Medical</span>
+            </div>
+          </div>
+          <div style="position:absolute; top:6%; left:0; background:#FFFFFF; border-radius:18px; padding:14px 18px; display:flex; align-items:center; gap:12px; box-shadow:0 16px 40px rgba(16,35,58,0.12); animation:gsFloatB 5s ease-in-out infinite">
+            <span style="width:36px; height:36px; border-radius:50%; background:#E8F4FB; display:grid; place-items:center; font-family:'Manrope',sans-serif; font-weight:800; color:#1E9BD7">✓</span>
+            <span style="font-family:'Manrope',sans-serif; font-size:15px; font-weight:700; color:#10233A">Cartilla premium</span>
+          </div>
+          <div style="position:absolute; bottom:4%; right:0; background:#FFFFFF; border-radius:18px; padding:14px 18px; display:flex; align-items:center; gap:12px; box-shadow:0 16px 40px rgba(16,35,58,0.12); animation:gsFloatB 6s ease-in-out 1s infinite">
+            <span style="width:36px; height:36px; border-radius:50%; background:#FDF3E0; display:grid; place-items:center; font-family:'Manrope',sans-serif; font-size:13px; font-weight:800; color:#B87A0C">60%</span>
+            <span style="font-family:'Manrope',sans-serif; font-size:15px; font-weight:700; color:#10233A">en farmacias</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:24px clamp(16px,3vw,32px) 40px">
+    <div data-reveal="1" style="max-width:1240px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px">
+      <div style="border:1px solid #E4E9EF; border-radius:28px; padding:32px; display:grid; gap:8px">
+        <p style="margin:0; font-family:'Manrope',sans-serif; font-size:clamp(44px,4.4vw,60px); line-height:1; font-weight:800; letter-spacing:-0.03em; color:#0B5A9C; font-variant-numeric:tabular-nums">+<span data-count="30">30</span></p>
+        <p style="margin:0; font-size:17px; line-height:1.5; color:#5B6B7C">años acompañando a empresas en salud corporativa.</p>
+      </div>
+      <div style="border:1px solid #E4E9EF; border-radius:28px; padding:32px; display:grid; gap:8px">
+        <p style="margin:0; font-family:'Manrope',sans-serif; font-size:clamp(44px,4.4vw,60px); line-height:1; font-weight:800; letter-spacing:-0.03em; color:#0B5A9C; font-variant-numeric:tabular-nums">+<span data-count="120">120</span></p>
+        <p style="margin:0; font-size:17px; line-height:1.5; color:#5B6B7C">empresas conectadas con Swiss Medical Group.</p>
+      </div>
+      <div style="border-radius:28px; padding:32px; display:grid; gap:8px; background:#093F6E">
+        <p style="margin:0; font-family:'Manrope',sans-serif; font-size:clamp(44px,4.4vw,60px); line-height:1; font-weight:800; letter-spacing:-0.03em; color:#E9A320; font-variant-numeric:tabular-nums">+<span data-count="44000">44.000</span></p>
+        <p style="margin:0; font-size:17px; line-height:1.5; color:#BFD6E8">cápitas gestionadas en todo el país.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="beneficios" style="padding:80px clamp(16px,3vw,32px)">
+    <div data-reveal="1" style="max-width:1240px; margin:0 auto; display:grid; gap:40px">
+      <div style="display:grid; gap:16px; justify-items:center; text-align:center">
+        <h2 style="margin:0; max-width:820px; font-family:'Manrope',sans-serif; font-size:clamp(34px,4vw,54px); line-height:1.08; letter-spacing:-0.03em; font-weight:800; color:#10233A; text-wrap:balance">Planes Grupo Salud brindados por Swiss Medical</h2>
+        <p style="margin:0; max-width:640px; font-size:20px; line-height:1.6; color:#5B6B7C; text-wrap:pretty">Planes de salud únicos, negociados a través de nuestra red de más de 120 empresas con Swiss Medical Group. Por cartilla y reintegros.</p>
+      </div>
+
+      <div style="justify-self:center; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; background:#EEF4FA; border-radius:999px; padding:6px">
+        <sc-for list="{{ planes }}" as="p" hint-placeholder-count="4">
+          <button type="button" onClick="{{ p.select }}" style="font-family:'Manrope',sans-serif; font-size:15px; font-weight:800; border:0; border-radius:999px; padding:13px 24px; cursor:pointer; transition:background 0.3s ease, color 0.3s ease; background:{{ p.tabBg }}; color:{{ p.tabColor }}">{{ p.nombre }}</button>
+        </sc-for>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:clamp(24px,4vw,56px); align-items:center; background:#F6F8FA; border-radius:40px; padding:clamp(28px,5vw,64px)">
+        <div style="position:relative; display:grid; place-items:center; min-height:340px">
+          <div key="{{ plan.nombre }}" style="position:relative; width:min(440px,100%); aspect-ratio:1.6; border-radius:28px; padding:30px; display:flex; flex-direction:column; justify-content:space-between; color:#FFFFFF; background:{{ plan.gradiente }}; box-shadow:0 40px 80px rgba(9,63,110,0.30); overflow:hidden; animation:gsCardIn 0.7s cubic-bezier(0.16,1,0.3,1) both, gsFloat 7s ease-in-out 0.7s infinite">
+            <div style="position:absolute; top:-90px; right:-70px; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%)"></div>
+            <div style="position:absolute; top:0; left:0; width:35%; height:100%; background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0) 100%); animation:gsShine 6s ease-in-out 1s infinite"></div>
+            <div style="position:relative; display:flex; justify-content:space-between; align-items:flex-start; gap:16px">
+              <img src="logo-grupo-salud.png" alt="" style="height:30px; width:auto; filter:brightness(0) invert(1)">
+              <span style="font-family:'Manrope',sans-serif; font-size:12px; font-weight:800; letter-spacing:0.18em; color:{{ plan.acento }}">{{ plan.nivel }}</span>
+            </div>
+            <div style="position:relative; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap">
+              <div style="display:grid; gap:4px">
+                <span style="font-size:13px; letter-spacing:0.14em; color:rgba(255,255,255,0.75)">PLAN</span>
+                <span style="font-family:'Manrope',sans-serif; font-size:34px; line-height:1; font-weight:800; letter-spacing:-0.02em">{{ plan.nombre }}</span>
+              </div>
+              <span style="font-family:'Manrope',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.08em; color:rgba(255,255,255,0.75)">{{ plan.cantidad }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid; gap:22px; min-width:0">
+          <div style="display:grid; gap:8px">
+            <h3 style="margin:0; font-family:'Manrope',sans-serif; font-size:clamp(28px,3vw,38px); line-height:1.1; letter-spacing:-0.02em; font-weight:800; color:#10233A">Plan {{ plan.nombre }}</h3>
+            <p style="margin:0; font-size:17px; line-height:1.55; color:#5B6B7C">{{ plan.intro }}</p>
+            <div style="margin-top:10px; display:flex; align-items:center; gap:12px; background:#FFFFFF; border-radius:18px; padding:14px 18px; justify-self:start">
+              <span style="flex:none; width:36px; height:36px; border-radius:50%; background:#FDF3E0; display:grid; place-items:center; font-family:'Manrope',sans-serif; font-weight:800; color:#B87A0C">★</span>
+              <div style="display:grid; gap:2px">
+                <span style="font-family:'Manrope',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.16em; color:#5B6B7C">NUESTRA RECOMENDACIÓN</span>
+                <span style="font-family:'Manrope',sans-serif; font-size:17px; font-weight:700; color:#10233A">{{ plan.para }}</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid; gap:12px">
+            <p style="margin:0; font-family:'Manrope',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.18em; color:#5B6B7C">CÓDIGOS DE PLAN</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px">
+              <sc-for list="{{ plan.lista }}" as="c" hint-placeholder-count="4">
+                <span style="font-family:'Manrope',sans-serif; font-size:18px; font-weight:800; letter-spacing:0.02em; font-variant-numeric:tabular-nums; color:#0B5A9C; background:#FFFFFF; border:1px solid #D6E3EF; border-radius:14px; padding:12px 18px; animation:gsRise 0.5s cubic-bezier(0.16,1,0.3,1) both">{{ c }}</span>
+              </sc-for>
+            </div>
+          </div>
+          <a href="#cotizar" style="justify-self:start; font-family:'Manrope',sans-serif; font-size:16px; font-weight:800; color:#093F6E; background:#E9A320; border-radius:999px; padding:18px 34px; transition:transform 0.25s ease, box-shadow 0.25s ease" style-hover="transform:translateY(-2px); box-shadow:0 14px 34px rgba(233,163,32,0.35); color:#093F6E">COTIZÁ AHORA</a>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:16px">
+        <div style="flex:1 1 456px; min-width:0; display:flex; flex-wrap:wrap; gap:16px">
+        <div style="flex:1 1 220px; min-width:0; background:#F6F8FA; border-radius:28px; padding:32px; display:grid; gap:14px; align-content:start; transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, background 0.35s ease" style-hover="transform:translateY(-6px); background:#FFFFFF; box-shadow:0 24px 50px rgba(16,35,58,0.10)">
+          <span style="width:56px; height:56px; border-radius:18px; background:#0B5A9C; display:grid; place-items:center; font-family:'Manrope',sans-serif; font-size:22px; font-weight:800; color:#FFFFFF">$</span>
+          <h3 style="margin:8px 0 0; font-family:'Manrope',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.015em; color:#10233A">Precios únicos</h3>
+          <p style="margin:0; font-size:17px; line-height:1.55; color:#5B6B7C">Planes con la mejor relación costo-beneficio del mercado.</p>
+        </div>
+        <div style="flex:1 1 220px; min-width:0; background:#F6F8FA; border-radius:28px; padding:32px; display:grid; gap:14px; align-content:start; transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, background 0.35s ease" style-hover="transform:translateY(-6px); background:#FFFFFF; box-shadow:0 24px 50px rgba(16,35,58,0.10)">
+          <span style="width:56px; height:56px; border-radius:18px; background:#1E9BD7; display:grid; place-items:center; font-family:'Manrope',sans-serif; font-size:22px; font-weight:800; color:#FFFFFF">✓</span>
+          <h3 style="margin:8px 0 0; font-family:'Manrope',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.015em; color:#10233A">Cartilla premium</h3>
+          <p style="margin:0; font-size:17px; line-height:1.55; color:#5B6B7C">Acceso al 100% de la cartilla de Swiss Medical.</p>
+        </div>
+        </div>
+        <div style="flex:1 1 456px; min-width:0; display:flex; flex-wrap:wrap; gap:16px">
+        <div style="flex:1 1 220px; min-width:0; background:#F6F8FA; border-radius:28px; padding:32px; display:grid; gap:14px; align-content:start; transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, background 0.35s ease" style-hover="transform:translateY(-6px); background:#FFFFFF; box-shadow:0 24px 50px rgba(16,35,58,0.10)">
+          <span style="width:56px; height:56px; border-radius:18px; background:#E9A320; display:grid; place-items:center; font-family:'Manrope',sans-serif; font-size:16px; font-weight:800; color:#093F6E">60%</span>
+          <h3 style="margin:8px 0 0; font-family:'Manrope',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.015em; color:#10233A">60% en farmacias</h3>
+          <p style="margin:0; font-size:17px; line-height:1.55; color:#5B6B7C">Descuento directo en medicamentos, sin trámites ni reintegros.</p>
+        </div>
+        <div style="flex:1 1 220px; min-width:0; background:#F6F8FA; border-radius:28px; padding:32px; display:grid; gap:14px; align-content:start; transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, background 0.35s ease" style-hover="transform:translateY(-6px); background:#FFFFFF; box-shadow:0 24px 50px rgba(16,35,58,0.10)">
+          <span style="width:56px; height:56px; border-radius:18px; background:#093F6E; display:grid; place-items:center; font-family:'Manrope',sans-serif; font-size:22px; font-weight:800; color:#FFFFFF">↺</span>
+          <h3 style="margin:8px 0 0; font-family:'Manrope',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.015em; color:#10233A">Reintegros altos</h3>
+          <p style="margin:0; font-size:17px; line-height:1.55; color:#5B6B7C">Altos topes de reintegro en todos nuestros planes.</p>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="acompana" style="padding:40px clamp(16px,3vw,32px) 80px">
+    <div data-reveal="1" style="max-width:1240px; margin:0 auto; border-radius:40px; background:#093F6E; padding:clamp(40px,6vw,80px) clamp(24px,5vw,72px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:56px; align-items:start">
+      <div style="display:grid; gap:24px; min-width:0">
+        <h2 style="margin:0; font-family:'Manrope',sans-serif; font-size:clamp(34px,4vw,54px); line-height:1.08; letter-spacing:-0.03em; font-weight:800; color:#FFFFFF; text-wrap:balance">El Beneficio mas valorado despúes del Sueldo</h2>
+        <p style="margin:0; font-size:20px; line-height:1.6; color:#BFD6E8; text-wrap:pretty">Somos tu aliado estratégico en salud y bienestar: el socio que transforma la gestión de salud corporativa en una experiencia de acompañamiento genuino.</p>
+      </div>
+      <div style="display:grid; gap:14px; min-width:0">
+        <figure style="margin:0; background:rgba(255,255,255,0.06); border:1px solid rgba(191,214,232,0.18); border-radius:24px; padding:28px; display:grid; gap:18px">
+          <blockquote style="margin:0; font-size:18px; line-height:1.6; color:#FFFFFF; text-wrap:pretty">“Grupo Salud no es solamente un proveedor. Es un aliado estratégico, una fuente de consulta y asesoramiento continua y es, también, un espacio de contención y conversación sobre los avances y vicisitudes que la industria de la salud nos presenta.”</blockquote>
+          <figcaption style="display:grid; gap:2px">
+            <span style="font-family:'Manrope',sans-serif; font-size:16px; font-weight:700; color:#E9A320">Hernán Ferrari</span>
+            <span style="font-size:15px; line-height:1.5; color:#9BC3E2">Gerente de Relaciones Laborales y Servicios, MetroGAS</span>
+          </figcaption>
+        </figure>
+        <figure style="margin:0; background:rgba(255,255,255,0.06); border:1px solid rgba(191,214,232,0.18); border-radius:24px; padding:28px; display:grid; gap:18px">
+          <blockquote style="margin:0; font-size:18px; line-height:1.6; color:#FFFFFF; text-wrap:pretty">“Grupo Salud ha sido un socio estratégico fundamental para garantizar la mejor cobertura médica a nuestros empleados. Quiero destacar el compromiso, la dedicación y la calidad humana del equipo.”</blockquote>
+          <figcaption style="display:grid; gap:2px">
+            <span style="font-family:'Manrope',sans-serif; font-size:16px; font-weight:700; color:#E9A320">Matías Vidal Domínguez</span>
+            <span style="font-size:15px; line-height:1.5; color:#9BC3E2">Gerente de RR HH y Relaciones Laborales, Chevron Argentina</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="clientes" style="padding:0 0 80px">
+    <div data-reveal="1" style="display:grid; gap:32px">
+      <p style="margin:0 auto; padding:0 24px; max-width:640px; text-align:center; font-size:19px; line-height:1.6; color:#5B6B7C; text-wrap:pretty">Empresas líderes de los principales segmentos económicos de Argentina que interconectamos con los mejores planes de salud.</p>
+      <div style="overflow:hidden; mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%); -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%)">
+        <div style="display:flex; width:max-content; gap:16px; animation:gsMarquee 32s linear infinite">
+          <sc-for list="{{ clientesLoop }}" as="c" hint-placeholder-count="14">
+            <span style="flex:none; font-family:'Manrope',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.01em; color:#0B5A9C; background:#EEF4FA; border-radius:999px; padding:18px 36px; white-space:nowrap">{{ c }}</span>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cotizar" style="padding:0 clamp(16px,3vw,32px) 80px">
+    <div data-reveal="1" style="max-width:1240px; margin:0 auto; border-radius:40px; background:#EEF4FA; padding:clamp(32px,5vw,72px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:clamp(32px,5vw,72px); align-items:start">
+      <div style="display:grid; gap:22px; min-width:0">
+        <h2 style="margin:0; font-family:'Manrope',sans-serif; font-size:clamp(34px,4vw,52px); line-height:1.08; letter-spacing:-0.03em; font-weight:800; color:#10233A; text-wrap:balance">Pedí tu cotización corporativa</h2>
+        <p style="margin:0; font-size:20px; line-height:1.6; color:#425466; text-wrap:pretty">Contanos cómo es tu equipo y armamos una propuesta a medida. Te respondemos dentro de las 48 horas hábiles.</p>
+        <div style="display:flex; align-items:center; gap:14px; background:#FFFFFF; border-radius:20px; padding:18px 22px; justify-self:start">
+          <span style="width:44px; height:44px; border-radius:50%; background:#0B5A9C; display:grid; place-items:center; color:#FFFFFF; font-size:18px">☏</span>
+          <div style="display:grid; gap:2px">
+            <a href="tel:+5491143260320" style="font-family:'Manrope',sans-serif; font-size:20px; font-weight:800; color:#0B5A9C">11 4326-0320</a>
+            <span style="font-size:15px; color:#5B6B7C">Lunes a viernes de 9:00 a 18:00 hs</span>
+          </div>
+        </div>
+      </div>
+      <sc-if value="{{ hubspotActivo }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#FFFFFF; border-radius:28px; padding:clamp(24px,4vw,40px); min-height:420px; display:grid; align-content:start; box-shadow:0 24px 60px rgba(16,35,58,0.08)">
+          <div ref="{{ hubspotRef }}" style="width:100%"></div>
+          <sc-if value="{{ hubspotPendiente }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0; font-size:17px; line-height:1.6; color:#5B6B7C">Pegá acá tu formulario de HubSpot: completá los campos <strong style="color:#10233A">Portal ID</strong> y <strong style="color:#10233A">Form ID</strong> en el panel de ajustes y el formulario se carga en este espacio.</p>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ formPropio }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ onSubmit }}" style="background:#FFFFFF; border-radius:28px; padding:clamp(24px,4vw,40px); display:grid; gap:18px; box-shadow:0 24px 60px rgba(16,35,58,0.08)">
+          <label style="display:grid; gap:8px">
+            <span style="font-size:15px; font-weight:600; color:#10233A">Nombre y apellido</span>
+            <input type="text" required="{{ true }}" placeholder="Tu nombre" style="min-width:0; height:54px; padding:0 18px; font-size:17px; color:#10233A; background:#F6F8FA; border:1px solid transparent; border-radius:14px; outline:none" style-focus="border-color:#1E9BD7; background:#FFFFFF">
+          </label>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:18px">
+            <label style="display:grid; gap:8px">
+              <span style="font-size:15px; font-weight:600; color:#10233A">Email corporativo</span>
+              <input type="email" required="{{ true }}" placeholder="nombre@empresa.com" style="min-width:0; height:54px; padding:0 18px; font-size:17px; color:#10233A; background:#F6F8FA; border:1px solid transparent; border-radius:14px; outline:none" style-focus="border-color:#1E9BD7; background:#FFFFFF">
+            </label>
+            <label style="display:grid; gap:8px">
+              <span style="font-size:15px; font-weight:600; color:#10233A">Teléfono</span>
+              <input type="tel" placeholder="+54 9 11 ..." style="min-width:0; height:54px; padding:0 18px; font-size:17px; color:#10233A; background:#F6F8FA; border:1px solid transparent; border-radius:14px; outline:none" style-focus="border-color:#1E9BD7; background:#FFFFFF">
+            </label>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:18px">
+            <label style="display:grid; gap:8px">
+              <span style="font-size:15px; font-weight:600; color:#10233A">Empresa</span>
+              <input type="text" required="{{ true }}" placeholder="Razón social" style="min-width:0; height:54px; padding:0 18px; font-size:17px; color:#10233A; background:#F6F8FA; border:1px solid transparent; border-radius:14px; outline:none" style-focus="border-color:#1E9BD7; background:#FFFFFF">
+            </label>
+            <label style="display:grid; gap:8px">
+              <span style="font-size:15px; font-weight:600; color:#10233A">Cantidad de empleados</span>
+              <select style="min-width:0; height:54px; padding:0 14px; font-size:17px; color:#10233A; background:#F6F8FA; border:1px solid transparent; border-radius:14px; outline:none" style-focus="border-color:#1E9BD7; background:#FFFFFF">
+                <option>26 a 100</option>
+                <option>101 a 500</option>
+                <option>Más de 500</option>
+              </select>
+            </label>
+          </div>
+          <label style="display:grid; gap:8px">
+            <span style="font-size:15px; font-weight:600; color:#10233A">Mensaje</span>
+            <textarea rows="3" placeholder="Contanos brevemente qué necesitás" style="padding:14px 18px; font-size:17px; line-height:1.5; color:#10233A; background:#F6F8FA; border:1px solid transparent; border-radius:14px; outline:none; resize:vertical" style-focus="border-color:#1E9BD7; background:#FFFFFF"></textarea>
+          </label>
+          <button type="submit" style="margin-top:6px; height:60px; font-family:'Manrope',sans-serif; font-size:16px; font-weight:800; color:#093F6E; background:#E9A320; border:0; border-radius:999px; cursor:pointer; transition:transform 0.25s ease, box-shadow 0.25s ease" style-hover="transform:translateY(-2px); box-shadow:0 14px 34px rgba(233,163,32,0.35)">{{ botonTexto }}</button>
+          <sc-if value="{{ enviado }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0; font-size:16px; line-height:1.5; color:#0B5A9C">Recibimos tu consulta. Te contactamos a la brevedad.</p>
+          </sc-if>
+        </form>
+      </sc-if>
+    </div>
+  </section>
+
+  <footer id="contacto" style="padding:72px clamp(16px,3vw,32px) 40px; background:#10233A">
+    <div style="max-width:1240px; margin:0 auto; display:grid; gap:48px">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:48px; align-items:start">
+        <div style="display:grid; gap:20px; align-content:start">
+          <img src="logo-grupo-salud.png" alt="Grupo Salud" style="height:42px; width:auto; display:block; justify-self:start; filter:brightness(0) invert(1)">
+          <p style="margin:0; max-width:360px; font-size:16px; line-height:1.6; color:#8FA3B8">Un modelo único en el mercado de salud corporativa, con 30 años de experiencia junto a Swiss Medical Group.</p>
+        </div>
+        <div style="display:grid; gap:12px">
+          <p style="margin:0; font-family:'Manrope',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.18em; color:#E9A320">CONTACTO</p>
+          <a href="tel:+5491143260320" style="font-size:17px; color:#FFFFFF">11 4326-0320</a>
+          <a href="mailto:comunicacionesgruposalud@hgroup.com.ar" style="font-size:17px; color:#FFFFFF; word-break:break-all">comunicacionesgruposalud@hgroup.com.ar</a>
+          <span style="font-size:16px; color:#8FA3B8">Lun a Vie de 09:00 a 18:00 hs</span>
+        </div>
+        <div style="display:grid; gap:12px">
+          <p style="margin:0; font-family:'Manrope',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.18em; color:#E9A320">ACCESOS</p>
+          <a href="https://www.gruposalud.com/gs/login.asp" target="_blank" rel="noopener" style="font-size:17px; color:#FFFFFF">HGESTIÓN</a>
+          <a href="#cotizar" style="font-size:17px; color:#FFFFFF">Cotizá ahora</a>
+          <a href="https://www.linkedin.com/company/gruposalud1/" target="_blank" rel="noopener" style="font-size:17px; color:#FFFFFF">LinkedIn</a>
+        </div>
+      </div>
+      <p style="margin:0; border-top:1px solid rgba(255,255,255,0.12); padding-top:24px; font-size:14px; color:#8FA3B8">Copyright © 2026 Grupo Salud. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;codigosPremium&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;4129/19, 4127/21&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Códigos de planes (separar con comas)&quot;},&quot;codigosEjecutivo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;4128/22, 4215/22&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Códigos de planes (separar con comas)&quot;},&quot;codigosGerencial&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;4405/128&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Códigos de planes (separar con comas)&quot;},&quot;codigosCLevel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;4501/116&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Códigos de planes (separar con comas)&quot;},&quot;movimiento&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimiento&quot;},&quot;formulario&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Propio&quot;,&quot;HubSpot&quot;],&quot;default&quot;:&quot;Propio&quot;,&quot;tsType&quot;:&quot;'Propio' | 'HubSpot'&quot;,&quot;section&quot;:&quot;Formulario de cotización&quot;},&quot;hubspotPortalId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Formulario de cotización&quot;},&quot;hubspotFormId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Formulario de cotización&quot;},&quot;hubspotRegion&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;na1&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Formulario de cotización&quot;},&quot;botonTexto&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;SOLICITAR COTIZACIÓN&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Formulario de cotización&quot;}}">
+class Component extends DCLogic {
+  state = { enviado: false, plan: 0, verTodo: false };
+  planesData = [
+    { key: "Premium", para: "Analistas, administrativos y personal de convenio", nombre: "Premium", nivel: "CORPORATIVO", codigos: "4129/19, 4127/21", gradiente: "linear-gradient(135deg,#1E9BD7 0%,#0B5A9C 100%)", acento: "#FFFFFF",
+      intro: "La base de todos nuestros planes, con cartilla premium y reintegros.",
+      items: ["Cartilla premium", "60% en Farmacias", "Consultas médicas por reintegro", "Reintegros que superan el 80% del reembolso", "Reintegro en salud mental", "Odontología sin límite de edad", "Cobertura internacional para titular", "Óptica por reintegro y por cartilla para todo tipo de lentes", "Vacunas al 100%", "Leches maternizadas durante el plan materno infantil", "Modelo de atención corporativo exclusivo para empresas Grupo Salud"] },
+    { key: "Ejecutivo", para: "Analistas y administrativos", nombre: "Ejecutivo", nivel: "EJECUTIVO", codigos: "4128/22, 4215/22", gradiente: "linear-gradient(135deg,#0B5A9C 0%,#093F6E 100%)", acento: "#9BD6F2",
+      intro: "Suma cobertura internacional para toda la familia.",
+      items: ["Cobertura internacional para todo el grupo familiar", "Chequeo welltest", "Implantes odontológicos"] },
+    { key: "Gerencial", para: "Gerentes", nombre: "Gerencial", nivel: "GERENCIAL", codigos: "4405/128", gradiente: "linear-gradient(135deg,#093F6E 0%,#10233A 100%)", acento: "#E9A320",
+      intro: "Suma estética y reintegros sin topes.",
+      items: ["Dermo estética", "Cirugía estética", "Reintegros sin topes", "Cobertura internacional superadora"] },
+    { key: "CLevel", para: "CEO y Directores", nombre: "C-Level", nivel: "C-LEVEL", codigos: "4501/116", gradiente: "linear-gradient(135deg,#10233A 0%,#0B1828 70%,#3A2A08 100%)", acento: "#E9A320",
+      intro: "Nuestra cobertura más completa.",
+      items: ["Osteopatía", "Reintegro en actividades deportivas", "Gastos extras en internación", "Implante capilar", "Blanqueamiento dental"] }
+  ];
+
+  buildPlan(i) {
+    const P = this.planesData, p = P[i];
+    const nuevos = p.items.map(t => ({ t, dotBg: i === 0 ? "#E8F4FB" : "#E9A320", dotColor: i === 0 ? "#1E9BD7" : "#093F6E", peso: i === 0 ? "400" : "600" }));
+    let items = nuevos;
+    if (i > 0 && this.state.verTodo) {
+      const prev = P.slice(0, i).flatMap(x => x.items).map(t => ({ t, dotBg: "#E8F4FB", dotColor: "#1E9BD7", peso: "400" }));
+      items = [...nuevos, ...prev];
+    }
+    const raw = (this.props["codigos" + p.key] || p.codigos) || "";
+    const lista = raw.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
+    const shown = lista.length ? lista : ["Código"];
+    const cantidad = lista.length === 1 ? "1 CÓDIGO" : lista.length + " CÓDIGOS";
+    return { ...p, lista: shown, cantidad: lista.length ? cantidad : "", items, tieneBase: i > 0, anterior: i > 0 ? P[i - 1].nombre : "" };
+  }
+  hubspotRef = React.createRef();
+  clientes = ["TGS", "MetroGAS", "PECOM", "Chevron", "Grupo Lucci", "MOA", "Telcosur"];
+
+  get hubspotOn() { return (this.props.formulario ?? "Propio") === "HubSpot"; }
+  get ids() {
+    return {
+      portal: (this.props.hubspotPortalId ?? "").trim(),
+      form: (this.props.hubspotFormId ?? "").trim(),
+      region: (this.props.hubspotRegion ?? "na1").trim()
+    };
+  }
+
+  componentDidMount() { this.syncHubspot(); this.initMotion(); }
+  componentDidUpdate() { this.syncHubspot(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+
+  initMotion() {
+    if (this.motionDone) return;
+    this.motionDone = true;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const on = (this.props.movimiento ?? true) && !reduce;
+    const reveals = Array.from(document.querySelectorAll("[data-reveal]"));
+    const show = (el) => { el.style.opacity = "1"; el.style.transform = "none"; };
+    if (!on || !("IntersectionObserver" in window)) {
+      reveals.forEach(show);
+    } else {
+      reveals.forEach((el) => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(30px)";
+        el.style.transition = "opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1)";
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); runCounts(e.target); } });
+      }, { rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
+      reveals.forEach((el) => io.observe(el));
+      this.io = io;
+      setTimeout(() => reveals.forEach(show), 5000);
+    }
+    const fmt = (n) => n.toLocaleString("es-AR");
+    function runCounts(scope) {
+      scope.querySelectorAll("[data-count]").forEach((el) => {
+        if (el.dataset.done) return;
+        el.dataset.done = "1";
+        const target = parseInt(el.getAttribute("data-count"), 10);
+        const start = performance.now(), dur = 1600;
+        const tick = (t) => {
+          const p = Math.min(1, (t - start) / dur);
+          el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        el.textContent = "0";
+        requestAnimationFrame(tick);
+      });
+    }
+  }
+
+  syncHubspot() {
+    const { portal, form, region } = this.ids;
+    if (!this.hubspotOn || !portal || !form) return;
+    const key = portal + "/" + form + "/" + region;
+    if (this.mounted === key || !this.hubspotRef.current) return;
+    this.mounted = key;
+    this.hubspotRef.current.innerHTML = "";
+    this.hubspotRef.current.id = "hs-form-grupo-salud";
+    const create = () => {
+      if (!window.hbspt || !this.hubspotRef.current) return;
+      window.hbspt.forms.create({ portalId: portal, formId: form, region, target: "#hs-form-grupo-salud" });
+    };
+    if (window.hbspt) return create();
+    let s = document.querySelector("script[data-hs-embed]");
+    if (!s) {
+      s = document.createElement("script");
+      s.src = "https://js.hsforms.net/forms/embed/v2.js";
+      s.async = true;
+      s.setAttribute("data-hs-embed", "1");
+      document.head.appendChild(s);
+    }
+    s.addEventListener("load", create, { once: true });
+  }
+
+  renderVals() {
+    const { portal, form } = this.ids;
+    return {
+      enviado: this.state.enviado,
+      botonTexto: this.props.botonTexto ?? "SOLICITAR COTIZACIÓN",
+      hubspotActivo: this.hubspotOn,
+      formPropio: !this.hubspotOn,
+      hubspotPendiente: this.hubspotOn && !(portal && form),
+      hubspotRef: this.hubspotRef,
+      clientesLoop: [...this.clientes, ...this.clientes],
+      planes: this.planesData.map((p, i) => ({
+        nombre: p.nombre,
+        tabBg: i === this.state.plan ? "#0B5A9C" : "transparent",
+        tabColor: i === this.state.plan ? "#FFFFFF" : "#0B5A9C",
+        select: () => this.setState({ plan: i })
+      })),
+      plan: this.buildPlan(this.state.plan),
+      toggleTodo: () => this.setState(s => ({ verTodo: !s.verTodo })),
+      toggleLabel: this.state.verTodo ? "Ver solo lo que suma" : "Ver todos los beneficios",
+      onSubmit: (e) => { e.preventDefault(); this.setState({ enviado: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

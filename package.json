@@ -1,0 +1,24 @@
+{
+  "name": "gruposalud-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "validar": "node scripts/validar-contenido.mjs && astro check",
+    "build": "node scripts/validar-contenido.mjs && astro check && astro build",
+    "preview": "astro build && wrangler dev"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "~6.0.3",
+    "wrangler": "^4.172.1"
+  }
+}
