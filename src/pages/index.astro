@@ -1,4 +1,18 @@
 ---
+// Página provisoria SIN estilos: muestra todo el contenido de src/content/ para probar el circuito de publicación.
+// El diseño real llega en la Phase 2.
+import { coleccionOrdenada, entradaUnica } from '../lib/contenido';
+
+const sitio = (await entradaUnica('sitio')).data;
+const secciones = (await entradaUnica('secciones')).data;
+const formulario = (await entradaUnica('formulario')).data;
+const numeros = await coleccionOrdenada('numeros', 3, 3);
+const planes = await coleccionOrdenada('planes', 4, 4);
+const beneficios = await coleccionOrdenada('beneficios', 4, 4);
+const testimonios = await coleccionOrdenada('testimonios', 1, 6);
+const clientes = await coleccionOrdenada('clientes', 1, 40);
+
+const campos = [formulario.nombre, formulario.email, formulario.telefono, formulario.empresa, formulario.mensaje];
 ---
 <!doctype html>
 <html lang="es-AR">
@@ -9,7 +23,115 @@
     <title>Grupo Salud — versión provisoria</title>
   </head>
   <body>
-    <h1>Grupo Salud</h1>
-    <p>Sitio en construcción.</p>
+    <p><strong>Versión provisoria para probar el circuito de publicación. El diseño final llega en la próxima etapa.</strong></p>
+
+    <header>
+      <p>{sitio.logoAlt}</p>
+      <nav>
+        <ul>
+          {sitio.nav.map((item) => <li><a href={item.href}>{item.texto}</a></li>)}
+        </ul>
+        <a href={sitio.botonHgestion.url}>{sitio.botonHgestion.texto}</a>
+        <a href={sitio.botonContacto.href}>{sitio.botonContacto.texto}</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="top">
+        <p>{secciones.hero.etiqueta}</p>
+        <h1>{secciones.hero.tituloLinea1}<br />{secciones.hero.tituloLinea2}</h1>
+        <p>{secciones.hero.subtitulo}</p>
+        <p><a href="#cotizar">{secciones.hero.cta}</a></p>
+        <p>{secciones.hero.tarjeta.nivel} — {secciones.hero.tarjeta.rotulo} {secciones.hero.tarjeta.nombre}</p>
+        <ul>
+          {secciones.hero.chips.map((chip) => <li>{chip.icono} {chip.texto}</li>)}
+        </ul>
+      </section>
+
+      <section>
+        <ul>
+          {numeros.map((n) => (
+            <li>
+              <strong>{n.data.prefijo + n.data.valor.toLocaleString('es-AR')}</strong> {n.data.texto}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="planes">
+        <h2>{secciones.planes.titulo}</h2>
+        <p>{secciones.planes.subtitulo}</p>
+        {planes.map((p) => (
+          <article>
+            <h3>{secciones.planes.rotuloPlan} {p.data.nombre}</h3>
+            <p>{p.data.nivel}</p>
+            <p>{p.data.para}</p>
+            <p>{p.data.intro}</p>
+            <p>{secciones.planes.rotuloCodigos}: {p.data.codigos.join(', ')}</p>
+            <ul>
+              {p.data.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+        <p><a href="#cotizar">{secciones.planes.cta}</a></p>
+      </section>
+
+      <section id="beneficios">
+        <ul>
+          {beneficios.map((b) => (
+            <li>
+              <strong>{b.data.icono} {b.data.titulo}</strong>: {b.data.texto}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="acompana">
+        <h2>{secciones.nosotros.titulo}</h2>
+        <p>{secciones.nosotros.texto}</p>
+      </section>
+
+      <section>
+        {testimonios.map((t) => (
+          <figure>
+            <blockquote>“{t.data.cita}”</blockquote>
+            <figcaption>{t.data.autor}, {t.data.cargo}</figcaption>
+          </figure>
+        ))}
+      </section>
+
+      <section id="clientes">
+        <p>{secciones.clientes.texto}</p>
+        <ul>
+          {clientes.map((c) => <li>{c.data.nombre}</li>)}
+        </ul>
+      </section>
+
+      <section id="cotizar">
+        <h2>{secciones.cotizar.titulo}</h2>
+        <p>{secciones.cotizar.texto}</p>
+        <ul>
+          {campos.map((c) => <li>{c.etiqueta} ({c.placeholder})</li>)}
+          <li>{formulario.empleados.etiqueta}: {formulario.empleados.opciones.join(' / ')}</li>
+        </ul>
+        <p>{formulario.boton}</p>
+        <p>{formulario.exito}</p>
+      </section>
+    </main>
+
+    <footer id="contacto">
+      <p>{sitio.footer.descripcion}</p>
+      <h2>{sitio.footer.tituloContacto}</h2>
+      <p><a href={sitio.telefono.href}>{sitio.telefono.texto}</a> — {sitio.horarioLargo}</p>
+      <p><a href={'mailto:' + sitio.email}>{sitio.email}</a></p>
+      <p>{sitio.horarioCorto}</p>
+      <h2>{sitio.footer.tituloAccesos}</h2>
+      <ul>
+        <li><a href="#cotizar">{sitio.footer.linkCotizar}</a></li>
+        <li><a href={sitio.botonHgestion.url}>{sitio.botonHgestion.texto}</a></li>
+        <li><a href={sitio.linkedin}>{sitio.footer.linkLinkedin}</a></li>
+      </ul>
+      <p>{sitio.footer.copyright}</p>
+    </footer>
   </body>
 </html>
