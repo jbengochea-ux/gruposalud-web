@@ -1,0 +1,35 @@
+{
+  "principal": {
+    "logoAlt": "Grupo Salud — 30 años",
+    "nav": [
+      { "texto": "Beneficios", "href": "#beneficios" },
+      { "texto": "Nosotros", "href": "#acompana" },
+      { "texto": "Clientes", "href": "#clientes" },
+      { "texto": "Contacto", "href": "#contacto" }
+    ],
+    "botonHgestion": {
+      "texto": "HGESTIÓN",
+      "url": "https://www.gruposalud.com/gs/login.asp"
+    },
+    "botonContacto": {
+      "texto": "CONTACTATE",
+      "href": "#cotizar"
+    },
+    "telefono": {
+      "texto": "11 4326-0320",
+      "href": "tel:+5491143260320"
+    },
+    "horarioLargo": "Lunes a viernes de 9:00 a 18:00 hs",
+    "horarioCorto": "Lun a Vie de 09:00 a 18:00 hs",
+    "email": "comunicacionesgruposalud@hgroup.com.ar",
+    "linkedin": "https://www.linkedin.com/company/gruposalud1/",
+    "footer": {
+      "descripcion": "Un modelo único en el mercado de salud corporativa, con 30 años de experiencia junto a Swiss Medical Group.",
+      "tituloContacto": "CONTACTO",
+      "tituloAccesos": "ACCESOS",
+      "linkCotizar": "Cotizá ahora",
+      "linkLinkedin": "LinkedIn",
+      "copyright": "Copyright © 2026 Grupo Salud. Todos los derechos reservados."
+    }
+  }
+}

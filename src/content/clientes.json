@@ -1,0 +1,9 @@
+{
+  "tgs": { "orden": 1, "nombre": "TGS" },
+  "metrogas": { "orden": 2, "nombre": "MetroGAS" },
+  "pecom": { "orden": 3, "nombre": "PECOM" },
+  "chevron": { "orden": 4, "nombre": "Chevron" },
+  "grupo-lucci": { "orden": 5, "nombre": "Grupo Lucci" },
+  "moa": { "orden": 6, "nombre": "MOA" },
+  "telcosur": { "orden": 7, "nombre": "Telcosur" }
+}

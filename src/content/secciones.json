@@ -1,0 +1,41 @@
+{
+  "principal": {
+    "hero": {
+      "etiqueta": "Salud corporativa · 30 años",
+      "tituloLinea1": "Cobertura médica corporativa",
+      "tituloLinea2": "para grandes empresas.",
+      "subtitulo": "Planes exclusivos Grupo Salud brindados por Swiss Medical",
+      "cta": "CONTACTANOS",
+      "tarjeta": {
+        "nivel": "CORPORATIVO",
+        "rotulo": "PLAN",
+        "nombre": "Swiss Medical"
+      },
+      "chips": [
+        { "icono": "✓", "texto": "Cartilla premium" },
+        { "icono": "60%", "texto": "en farmacias" }
+      ]
+    },
+    "planes": {
+      "titulo": "Planes Grupo Salud brindados por Swiss Medical",
+      "subtitulo": "Planes de salud únicos, negociados a través de nuestra red de más de 120 empresas con Swiss Medical Group. Por cartilla y reintegros.",
+      "rotuloPlan": "PLAN",
+      "rotuloRecomendacion": "NUESTRA RECOMENDACIÓN",
+      "rotuloCodigos": "CÓDIGOS DE PLAN",
+      "cta": "COTIZÁ AHORA",
+      "verTodo": "Ver todos los beneficios",
+      "verSoloNuevos": "Ver solo lo que suma"
+    },
+    "nosotros": {
+      "titulo": "El Beneficio mas valorado despúes del Sueldo",
+      "texto": "Somos tu aliado estratégico en salud y bienestar: el socio que transforma la gestión de salud corporativa en una experiencia de acompañamiento genuino."
+    },
+    "clientes": {
+      "texto": "Empresas líderes de los principales segmentos económicos de Argentina que interconectamos con los mejores planes de salud."
+    },
+    "cotizar": {
+      "titulo": "Pedí tu cotización corporativa",
+      "texto": "Contanos cómo es tu equipo y armamos una propuesta a medida. Te respondemos dentro de las 48 horas hábiles."
+    }
+  }
+}

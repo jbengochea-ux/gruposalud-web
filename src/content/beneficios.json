@@ -1,0 +1,30 @@
+{
+  "precios": {
+    "orden": 1,
+    "icono": "$",
+    "color": "azul",
+    "titulo": "Precios únicos",
+    "texto": "Planes con la mejor relación costo-beneficio del mercado."
+  },
+  "cartilla": {
+    "orden": 2,
+    "icono": "✓",
+    "color": "celeste",
+    "titulo": "Cartilla premium",
+    "texto": "Acceso al 100% de la cartilla de Swiss Medical."
+  },
+  "farmacias": {
+    "orden": 3,
+    "icono": "60%",
+    "color": "dorado",
+    "titulo": "60% en farmacias",
+    "texto": "Descuento directo en medicamentos, sin trámites ni reintegros."
+  },
+  "reintegros": {
+    "orden": 4,
+    "icono": "↺",
+    "color": "marino",
+    "titulo": "Reintegros altos",
+    "texto": "Altos topes de reintegro en todos nuestros planes."
+  }
+}

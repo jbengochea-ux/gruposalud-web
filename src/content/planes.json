@@ -1,0 +1,73 @@
+{
+  "premium": {
+    "orden": 1,
+    "nombre": "Premium",
+    "nivel": "CORPORATIVO",
+    "para": "Analistas, administrativos y personal de convenio",
+    "intro": "La base de todos nuestros planes, con cartilla premium y reintegros.",
+    "codigos": ["4129/19", "4127/21"],
+    "items": [
+      "Cartilla premium",
+      "60% en Farmacias",
+      "Consultas médicas por reintegro",
+      "Reintegros que superan el 80% del reembolso",
+      "Reintegro en salud mental",
+      "Odontología sin límite de edad",
+      "Cobertura internacional para titular",
+      "Óptica por reintegro y por cartilla para todo tipo de lentes",
+      "Vacunas al 100%",
+      "Leches maternizadas durante el plan materno infantil",
+      "Modelo de atención corporativo exclusivo para empresas Grupo Salud"
+    ],
+    "gradiente": "celeste-azul",
+    "acento": "blanco"
+  },
+  "ejecutivo": {
+    "orden": 2,
+    "nombre": "Ejecutivo",
+    "nivel": "EJECUTIVO",
+    "para": "Analistas y administrativos",
+    "intro": "Suma cobertura internacional para toda la familia.",
+    "codigos": ["4128/22", "4215/22"],
+    "items": [
+      "Cobertura internacional para todo el grupo familiar",
+      "Chequeo welltest",
+      "Implantes odontológicos"
+    ],
+    "gradiente": "azul-marino",
+    "acento": "celeste-claro"
+  },
+  "gerencial": {
+    "orden": 3,
+    "nombre": "Gerencial",
+    "nivel": "GERENCIAL",
+    "para": "Gerentes",
+    "intro": "Suma estética y reintegros sin topes.",
+    "codigos": ["4405/128"],
+    "items": [
+      "Dermo estética",
+      "Cirugía estética",
+      "Reintegros sin topes",
+      "Cobertura internacional superadora"
+    ],
+    "gradiente": "marino-noche",
+    "acento": "dorado"
+  },
+  "c-level": {
+    "orden": 4,
+    "nombre": "C-Level",
+    "nivel": "C-LEVEL",
+    "para": "CEO y Directores",
+    "intro": "Nuestra cobertura más completa.",
+    "codigos": ["4501/116"],
+    "items": [
+      "Osteopatía",
+      "Reintegro en actividades deportivas",
+      "Gastos extras en internación",
+      "Implante capilar",
+      "Blanqueamiento dental"
+    ],
+    "gradiente": "noche-dorado",
+    "acento": "dorado"
+  }
+}

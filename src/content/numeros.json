@@ -1,0 +1,21 @@
+{
+  "anios": {
+    "orden": 1,
+    "valor": 30,
+    "prefijo": "+",
+    "texto": "años acompañando a empresas en salud corporativa."
+  },
+  "empresas": {
+    "orden": 2,
+    "valor": 120,
+    "prefijo": "+",
+    "texto": "empresas conectadas con Swiss Medical Group."
+  },
+  "capitas": {
+    "orden": 3,
+    "valor": 44000,
+    "prefijo": "+",
+    "texto": "cápitas gestionadas en todo el país.",
+    "destacado": true
+  }
+}
